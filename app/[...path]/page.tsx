@@ -81,6 +81,14 @@ export default async function PreservedRoutePage({ params }: { params: Params })
         )}
       </div>
 
+      {pathname === '/services/bathroom' && (
+        <div className="related-link">
+          <strong>휴젠뜨(힘펠 욕실 복합환풍기) 설치를 찾으시나요?</strong>
+          <p>제주 지역 설치 상담, 모델 라인업, 설치 전 확인 사항을 따로 정리했습니다.</p>
+          <Link href="/services/bathroom/huzent">제주 휴젠뜨 설치 · 교체 안내 →</Link>
+        </div>
+      )}
+
       <section className="page-cta"><h2>현장 사진과 장비 모델명을 준비해 주세요.</h2><p>주소와 공간 용도까지 알려주시면 상담이 빨라집니다.</p><a href="tel:15776706">1577-6706 →</a></section>
       {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />}
     </article>

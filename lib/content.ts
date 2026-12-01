@@ -37,6 +37,10 @@ export const b2cCases = b2cFeaturedSlugs
   .map((slug) => getPage(`cases/${slug}`))
   .filter((page): page is PreservedPage => Boolean(page));
 
+export const extraRoutes = [
+  { path: '/services/bathroom/huzent', lastModified: '2026-12-02' },
+] as const;
+
 export function sourceLink(page: PreservedPage) {
   return page.links.find((link) => link.href.includes('blog.naver.com'));
 }
