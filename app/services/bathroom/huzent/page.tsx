@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     description: content.description,
     url: `${origin}${pathname}`,
     type: 'website',
-    images: [{ url: '/images/installation.png', width: 1200, height: 630, alt: '새론 환기시스템 환기설비 시공 현장' }],
+    images: [{ url: content.heroImage.file, width: 1200, height: 1200, alt: content.heroImage.alt }],
   },
   twitter: { card: 'summary_large_image', title: content.title, description: content.description },
 };
@@ -30,6 +30,7 @@ const serviceSchema = {
   areaServed: { '@type': 'AdministrativeArea', name: '제주특별자치도' },
   url: `${origin}${pathname}`,
   brand: { '@type': 'Brand', name: '휴젠뜨' },
+  image: [`${origin}${content.heroImage.file}`, ...content.gallery.map((photo) => `${origin}${photo.file}`)],
 };
 
 const howToSchema = {
@@ -42,6 +43,7 @@ const howToSchema = {
     position: index + 1,
     name: step.title,
     text: step.body,
+    ...(step.image ? { image: `${origin}${step.image.file}` } : {}),
   })),
 };
 
@@ -76,16 +78,22 @@ export default function HuzentPage() {
         <span>제주 휴젠뜨 설치</span>
       </nav>
 
-      <header className="content-hero">
-        <p className="eyebrow">JEJU HUZENT INSTALLATION</p>
-        <h1>{content.h1}</h1>
-        <p>{content.lead}</p>
-        <div className="hero-actions">
-          <a className="button primary" href="tel:15776706">1577-6706 상담 연결</a>
-          <a className="button ghost" href={content.sources[0].href} target="_blank" rel="noreferrer">
-            힘펠 대리점 조회 확인
-          </a>
+      <header className="content-hero huzent-hero">
+        <div>
+          <p className="eyebrow">JEJU HUZENT INSTALLATION</p>
+          <h1>{content.h1}</h1>
+          <p>{content.lead}</p>
+          <div className="hero-actions">
+            <a className="button primary" href="tel:15776706">1577-6706 상담 연결</a>
+            <a className="button ghost" href={content.sources[0].href} target="_blank" rel="noreferrer">
+              힘펠 대리점 조회 확인
+            </a>
+          </div>
         </div>
+        <figure className="huzent-hero-photo">
+          <img src={content.heroImage.file} alt={content.heroImage.alt} width={1200} height={1200} />
+          <figcaption>제주 현장에서 시공한 욕실 복합환풍기</figcaption>
+        </figure>
       </header>
 
       <div className="content-body">
@@ -141,6 +149,16 @@ export default function HuzentPage() {
           <ol className="process-list">
             {content.process.steps.map((step, index) => (
               <li key={step.title}>
+                {step.image ? (
+                  <img
+                    src={step.image.file}
+                    alt={step.image.alt}
+                    loading="lazy"
+                    width={800}
+                    height={1067}
+                    style={'position' in step.image ? { objectPosition: String(step.image.position) } : undefined}
+                  />
+                ) : null}
                 <b>STEP {String(index + 1).padStart(2, '0')}</b>
                 <h3>{step.title}</h3>
                 <p>{step.body}</p>
@@ -160,6 +178,19 @@ export default function HuzentPage() {
               <p>{item.body}</p>
             </article>
           ))}
+        </section>
+
+        <section className="gallery-section">
+          <h2>제주 시공 현장</h2>
+          <p className="model-note">{content.galleryNote}</p>
+          <div className="gallery-grid">
+            {content.gallery.map((photo) => (
+              <figure key={photo.file}>
+                <img src={photo.file} alt={photo.alt} loading="lazy" width={800} height={1067} />
+                <figcaption>{photo.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
         </section>
 
         <section className="rental-section">

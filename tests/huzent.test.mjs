@@ -127,3 +127,21 @@ test('전용 페이지 파일이 FAQPage와 HowTo JSON-LD를 포함한다', asyn
   assert.match(page, /HowTo/);
   assert.match(page, /application\/ld\+json/);
 });
+
+test('페이지에 쓰는 사진 파일이 public에 실제로 존재하고 alt가 있다', async () => {
+  const content = await loadJson(huzentPath);
+  const photos = [
+    content.heroImage,
+    ...content.gallery,
+    ...content.process.steps.filter((step) => step.image).map((step) => step.image),
+  ];
+  assert.ok(photos.length >= 8, '사진 8장 이상');
+  for (const photo of photos) {
+    assert.match(photo.file, /^\/images\/huzent\/[a-z0-9-]+\.(jpg|png|webp)$/);
+    assert.ok(photo.alt && photo.alt.length >= 10, `${photo.file} alt 설명 필요`);
+    const abs = new URL(`../public${photo.file}`, import.meta.url);
+    const stat = await readFile(abs);
+    assert.ok(stat.length > 10000, `${photo.file} 파일 크기 확인`);
+  }
+  assert.equal(new Set(photos.map((p) => p.file)).size >= 8, true, '사진 중복 최소화');
+});

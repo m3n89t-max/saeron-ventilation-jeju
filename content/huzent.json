@@ -152,27 +152,53 @@
     "steps": [
       {
         "title": "보양",
-        "body": "기존 환풍기를 떼기 전에 욕실에 보양을 합니다. 타공할 때 생기는 분진이 타일과 도기에 달라붙지 않게 막는 작업입니다."
+        "body": "기존 환풍기를 떼기 전에 욕실에 보양을 합니다. 타공할 때 생기는 분진이 타일과 도기에 달라붙지 않게 막는 작업입니다.",
+        "image": {
+          "file": "/images/huzent/step-protect.jpg",
+          "alt": "타공 분진이 욕실에 붙지 않도록 벽과 샤워부스를 비닐로 보양한 현장"
+        }
       },
       {
         "title": "기존 제품 탈거와 천장 내부 확인",
-        "body": "낡은 환풍기를 떼어낸 뒤 욕실 천장에서 외부로 통하는 환기구와 배관 위치를 정확히 확인합니다."
+        "body": "낡은 환풍기를 떼어낸 뒤 욕실 천장에서 외부로 통하는 환기구와 배관 위치를 정확히 확인합니다.",
+        "image": {
+          "file": "/images/huzent/step-remove.jpg",
+          "alt": "전동공구로 기존 욕실 환풍기 고정부를 풀어 탈거하는 작업",
+          "position": "center 40%"
+        }
       },
       {
         "title": "타공",
-        "body": "기존 배관 라인과 충돌하거나 꼬이지 않는 위치를 잡아 설치 규격에 맞춰 타공합니다."
+        "body": "기존 배관 라인과 충돌하거나 꼬이지 않는 위치를 잡아 설치 규격에 맞춰 타공합니다.",
+        "image": {
+          "file": "/images/huzent/step-cut.jpg",
+          "alt": "복합환풍기 설치 규격에 맞춰 잡은 사각 천장 타공부"
+        }
       },
       {
         "title": "덕트 연결",
-        "body": "새 연결구를 덕트에 물리고 테이핑해 배기 라인을 잡습니다."
+        "body": "새 연결구를 덕트에 물리고 테이핑해 배기 라인을 잡습니다.",
+        "image": {
+          "file": "/images/huzent/step-duct.jpg",
+          "alt": "배기 덕트를 연결구에 끼우고 테이프로 고정하는 작업"
+        }
       },
       {
         "title": "본체 고정",
-        "body": "기계부와 천장 마감 사이 이음새가 들뜨지 않도록 본체를 견고하게 고정합니다."
+        "body": "기계부와 천장 마감 사이 이음새가 들뜨지 않도록 본체를 견고하게 고정합니다.",
+        "image": {
+          "file": "/images/huzent/step-mount.jpg",
+          "alt": "천장 개구부에 본체를 고정한 상태. 마감 커버를 덮기 전 모습",
+          "position": "center 34%"
+        }
       },
       {
         "title": "시운전과 결로 확인",
-        "body": "환기·온풍·제습이 정상 동작하는지 시운전하고, 결로가 생기지 않는지 확인한 뒤 마무리합니다."
+        "body": "환기·온풍·제습이 정상 동작하는지 시운전하고, 결로가 생기지 않는지 확인한 뒤 마무리합니다.",
+        "image": {
+          "file": "/images/huzent/maintenance-cover.jpg",
+          "alt": "커버를 열어 내부 팬과 부품, 동작 상태를 확인하는 모습"
+        }
       },
       {
         "title": "관리 방법 안내",
@@ -264,5 +290,32 @@
       "date": "2020-06-29",
       "href": "https://blog.naver.com/m3n89t/222015582848"
     }
-  ]
+  ],
+  "heroImage": {
+    "file": "/images/huzent/install-complete-white.jpg",
+    "alt": "욕실 천장에 설치를 마친 힘펠 휴젠뜨 복합환풍기"
+  },
+  "gallery": [
+    {
+      "file": "/images/huzent/step-ceiling.jpg",
+      "alt": "천장을 열어 내부 구조와 배관이 드러난 상태",
+      "caption": "천장 내부 확인"
+    },
+    {
+      "file": "/images/huzent/gallery-old-unit.jpg",
+      "alt": "교체 전 욕실 천장에 달려 있던 기존 환풍기",
+      "caption": "교체 전 기존 제품"
+    },
+    {
+      "file": "/images/huzent/gallery-cut-edge.jpg",
+      "alt": "천장 개구부 가장자리를 설치 규격에 맞게 다듬는 작업",
+      "caption": "개구부 정리"
+    },
+    {
+      "file": "/images/huzent/step-work.jpg",
+      "alt": "보양을 마친 욕실에서 천장 개구부 작업을 진행하는 모습",
+      "caption": "현장 작업"
+    }
+  ],
+  "galleryNote": "사진은 모두 새론 환기시스템이 제주 현장에서 직접 시공하며 촬영해 자사 블로그에 공개한 기록입니다."
 }
