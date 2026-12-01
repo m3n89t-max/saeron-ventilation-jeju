@@ -8,7 +8,7 @@ const pathname = content.path;
 export const metadata: Metadata = {
   title: '제주 휴젠뜨 설치 · 교체',
   description: content.description,
-  keywords: ['제주 휴젠뜨', '휴젠뜨 설치', '힘펠 제주', '제주 욕실 환풍기 교체', '휴젠뜨 대리점'],
+  keywords: ['제주 휴젠뜨', '휴젠뜨 설치', '힘펠 제주', '제주 욕실 환풍기 교체', '휴젠뜨 대리점', '휴젠뜨 렌탈'],
   alternates: { canonical: pathname },
   openGraph: {
     title: content.title,
@@ -30,6 +30,19 @@ const serviceSchema = {
   areaServed: { '@type': 'AdministrativeArea', name: '제주특별자치도' },
   url: `${origin}${pathname}`,
   brand: { '@type': 'Brand', name: '휴젠뜨' },
+};
+
+const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: '제주 욕실 휴젠뜨 설치 순서',
+  description: content.process.note,
+  step: content.process.steps.map((step, index) => ({
+    '@type': 'HowToStep',
+    position: index + 1,
+    name: step.title,
+    text: step.body,
+  })),
 };
 
 const faqSchema = {
@@ -101,6 +114,13 @@ export default function HuzentPage() {
           </dl>
         </section>
 
+        <section className="long-copy">
+          <h2>{content.context.heading}</h2>
+          {content.context.paragraphs.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
+        </section>
+
         <section className="model-section">
           <h2>상담 가능한 휴젠뜨 모델</h2>
           <ul className="model-list">
@@ -115,6 +135,20 @@ export default function HuzentPage() {
           <p className="model-note">{content.modelsNote}</p>
         </section>
 
+        <section className="process-section">
+          <h2>{content.process.heading}</h2>
+          <p className="model-note">{content.process.note}</p>
+          <ol className="process-list">
+            {content.process.steps.map((step, index) => (
+              <li key={step.title}>
+                <b>STEP {String(index + 1).padStart(2, '0')}</b>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
         <section>
           <h2>{content.checks.heading}</h2>
         </section>
@@ -126,6 +160,32 @@ export default function HuzentPage() {
               <p>{item.body}</p>
             </article>
           ))}
+        </section>
+
+        <section className="rental-section">
+          <h2>{content.rental.heading}</h2>
+          <p>{content.rental.intro}</p>
+          <ul className="rental-list">
+            {content.rental.plans.map((plan) => (
+              <li key={`${plan.model}-${plan.term}`}>
+                <strong>{plan.model}</strong>
+                <span className="term">{plan.term}</span>
+                <span className="normal">{plan.normal}</span>
+                <span className="with-card">{plan.withCard}</span>
+              </li>
+            ))}
+          </ul>
+          <ul className="benefit-list">
+            {content.rental.benefits.map((benefit) => (
+              <li key={benefit}>{benefit}</li>
+            ))}
+          </ul>
+          <p className="model-note">
+            {content.rental.note}{' '}
+            <a href={content.rental.source} target="_blank" rel="noreferrer">
+              {content.rental.asOf} 자사 블로그 안내 원문 보기
+            </a>
+          </p>
         </section>
 
         <section className="long-copy">
@@ -152,11 +212,24 @@ export default function HuzentPage() {
           ))}
         </section>
 
+        <section className="record-section">
+          <h2>휴젠뜨 관련 자사 기록</h2>
+          <p>새론 환기시스템 블로그에 직접 올린 휴젠뜨 시공·제품·렌탈 글입니다.</p>
+          <ul className="record-list">
+            {content.blogPosts.map((post) => (
+              <li key={post.href}>
+                <a href={post.href} target="_blank" rel="noreferrer">{post.title}</a>
+                <time>{post.date}</time>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <aside>
           <strong>확인된 정보만 안내합니다.</strong>
           <p>
-            대리점 등록 정보와 모델 라인업은 아래 제조사 공식 페이지에서 확인한 내용입니다. 설치비·성능 수치·후기는 임의로
-            만들지 않습니다.
+            대리점 등록 정보와 모델 라인업은 제조사 공식 페이지에서, 시공 순서와 렌탈 조건은 자사 블로그 기록에서 확인한
+            내용입니다. 성능 수치와 후기는 임의로 만들지 않습니다.
           </p>
           <ul className="source-list">
             {content.sources.map((source) => (
@@ -175,6 +248,7 @@ export default function HuzentPage() {
       </section>
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
     </article>
